@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Registro de Vacunación</title>
+
+<!-- Librería para QR -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+    body{
+        font-family: Arial, Helvetica, sans-serif;
+        margin:0;
+        background:#f4f6f8;
+    }
+
+    .contenedor{
+        max-width:900px;
+        margin:30px auto;
+        background:white;
+        padding:30px;
+        box-shadow:0 0 10px rgba(0,0,0,0.15);
+        border-radius:10px;
+    }
+
+    .encabezado{
+        text-align:center;
+        border-bottom:4px solid #003366;
+        padding-bottom:15px;
+        margin-bottom:25px;
+    }
+
+    .encabezado img{
+        height:90px;
+        margin-bottom:10px;
+    }
+
+    .encabezado h1{
+        margin:5px 0;
+        font-size:22px;
+        color:#003366;
+    }
+
+    .encabezado h2{
+        margin:5px 0;
+        font-size:18px;
+    }
+
+    .encabezado h3{
+        margin:5px 0;
+        font-size:16px;
+        font-weight:normal;
+    }
+
+    label{
+        font-weight:bold;
+        display:block;
+        margin-top:10px;
+    }
+
+    input{
+        width:100%;
+        padding:8px;
+        margin-top:5px;
+        border-radius:5px;
+        border:1px solid #ccc;
+    }
+
+    button{
+        margin-top:20px;
+        padding:10px 15px;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+        font-size:14px;
+    }
+
+    .registrar{
+        background:#003366;
+        color:white;
+    }
+
+    .imprimir{
+        background:#666;
+        color:white;
+        margin-left:10px;
+    }
+
+    .mensaje{
+        margin-top:20px;
+        padding:15px;
+        background:#e8f5e9;
+        border:1px solid #66bb6a;
+        border-radius:5px;
+        display:none;
+    }
+
+    .comprobante{
+        margin-top:25px;
+        border-top:2px dashed #999;
+        padding-top:20px;
+        display:none;
+    }
+
+    #qrcode{
+        margin-top:15px;
+    }
+
+    /* Configuración para impresión */
+    @media print{
+        body{
+            background:white;
+        }
+        .registrar, .imprimir{
+            display:none;
+        }
+        .contenedor{
+            box-shadow:none;
+            margin:0;
+            width:100%;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <div class="encabezado">
+        <!-- CAMBIA LA RUTA POR TU ARCHIVO -->
+        <img src="escudo_unam.png" alt="Escudo">
+        <h1>Dirección General de Atención a la Salud</h1>
+        <h2>UNAM</h2>
+        <h3>Registro de pacientes para vacuna en megacentro</h3>
+    </div>
+
+    <form id="registroForm">
+        <label>Nombre completo</label>
+        <input type="text" id="nombre" required>
+
+        <label>Número de cuenta</label>
+        <input type="text" id="cuenta" required>
+
+        <label>Fecha de cita</label>
+        <input type="date" id="fecha" required>
+
+        <label>Hora de cita</label>
+        <input type="time" id="hora" required>
+
+        <button type="submit" class="registrar">Registrar</button>
+        <button type="button" class="imprimir" onclick="window.print()">Imprimir comprobante</button>
+    </form>
+
+    <div class="mensaje" id="mensaje"></div>
+
+    <div class="comprobante" id="comprobante">
+        <h3>Comprobante de cita</h3>
+        <p><strong>Nombre:</strong> <span id="cNombre"></span></p>
+        <p><strong>Número de cuenta:</strong> <span id="cCuenta"></span></p>
+        <p><strong>Fecha:</strong> <span id="cFecha"></span></p>
+        <p><strong>Hora:</strong> <span id="cHora"></span></p>
+
+        <div id="qrcode"></div>
+    </div>
+
+</div>
+
+<script>
+document.getElementById("registroForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value;
+    const cuenta = document.getElementById("cuenta").value;
+    const fecha = document.getElementById("fecha").value;
+    const hora = document.getElementById("hora").value;
+
+    // Mensaje positivo
+    const mensaje = document.getElementById("mensaje");
+    mensaje.style.display = "block";
+    mensaje.innerHTML = "Tu registro fue exitoso. Cuidar tu salud también es cuidar a toda la comunidad universitaria.";
+
+    // Mostrar comprobante
+    document.getElementById("comprobante").style.display = "block";
+    document.getElementById("cNombre").textContent = nombre;
+    document.getElementById("cCuenta").textContent = cuenta;
+    document.getElementById("cFecha").textContent = fecha;
+    document.getElementById("cHora").textContent = hora;
+
+    // Generar QR
+    document.getElementById("qrcode").innerHTML = "";
+    new QRCode(document.getElementById("qrcode"), {
+        text: `Nombre: ${nombre}\nCuenta: ${cuenta}\nFecha: ${fecha}\nHora: ${hora}`,
+        width: 120,
+        height: 120
+    });
+});
+</script>
+
+</body>
+</html>
+
